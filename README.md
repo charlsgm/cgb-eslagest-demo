@@ -6,6 +6,7 @@ Versión compilada de la demo web de EslaGest Cloud (CGB Informática), publicad
 ## Prototipos y nuevas interfaces
 - **Modern SaaS / Linear UI**: [`prototipos/modern.html`](https://charlsgm.github.io/cgb-eslagest-demo/prototipos/modern.html)
 - **Comparativa de mockups**: [`mockups/index.html`](https://charlsgm.github.io/cgb-eslagest-demo/mockups/index.html)
+- **Nuevas funciones de IA (mockups)**: [`prototipos/ia-funciones.html`](https://charlsgm.github.io/cgb-eslagest-demo/prototipos/ia-funciones.html)
 - **Prototipo Asistente IA original**: [`prototipos/asistente.html`](https://charlsgm.github.io/cgb-eslagest-demo/prototipos/asistente.html)
 - **Página de inicio de sesión**: [`mockups/login.html`](https://charlsgm.github.io/cgb-eslagest-demo/mockups/login.html)
 
