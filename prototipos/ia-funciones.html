@@ -1,0 +1,459 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mockups · Nuevas funciones de IA · EslaGest</title>
+<meta name="claude:search" content="Mockups interactivos de once funciones de inteligencia artificial para un ERP de pymes: gráficas desde el chat, rápeles, acciones comerciales priorizadas, alertas de liquidez, pedidos por voz, chatbot de tienda, reposición, rutas, prospección, campañas y agenda. Se navega por pestañas y cada pantalla simula la aplicación con datos de ejemplo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#f1f5f9; --surface:#fff; --surface-2:#f8fafc; --line:#e2e8f0; --fg:#0f172a; --muted:#64748b;
+  --brand:#0f766e; --brand-soft:#ccfbf1; --brand-fg:#fff; --brand-ink:#115e59;
+  --warn:#b45309; --warn-soft:#fef3c7; --ok:#047857; --ok-soft:#d1fae5; --bad:#b91c1c; --bad-soft:#fee2e2;
+  --s1:#0f766e; --s2:#6366f1; --s3:#cbd5e1;
+  --shadow:0 10px 30px -10px rgba(15,23,42,.25);
+  --f-body:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-disp:'Space Grotesk','Inter',ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#020617; --surface:#0f172a; --surface-2:#111c33; --line:#1e293b; --fg:#e2e8f0; --muted:#94a3b8;
+  --brand:#14b8a6; --brand-soft:#134e4a; --brand-fg:#042f2e; --brand-ink:#5eead4;
+  --warn:#fbbf24; --warn-soft:#422006; --ok:#34d399; --ok-soft:#052e1f; --bad:#f87171; --bad-soft:#450a0a;
+  --s1:#14b8a6; --s2:#818cf8; --s3:#334155;
+  --shadow:0 10px 30px -10px rgba(0,0,0,.7); color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;
+  padding:20px max(14px,env(safe-area-inset-right,0px)) 48px max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-disp);font-size:26px;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.intro{color:var(--muted);max-width:72ch;margin:4px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tab{all:unset;cursor:pointer;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;gap:2px;min-width:150px}
+.tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tab b{font-family:var(--f-disp);font-size:14px;font-weight:600}
+.tab .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.tab .k.m{color:var(--warn)} .tab .k.n{color:var(--brand-ink)}
+.tab[aria-selected="true"]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px}
+.notes div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.notes h3{margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.notes ul{margin:0;padding-left:18px}
+.notes p{margin:0}
+
+/* ventana simulada */
+.app{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;min-height:560px}
+.side{width:186px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.logo{display:flex;gap:8px;align-items:center;padding:0 6px;font-weight:700}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--brand)}
+.grp{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 8px 0;font-weight:600}
+.nav a{display:block;padding:5px 8px;border-radius:7px;color:var(--fg);text-decoration:none;font-size:12.5px}
+.nav a.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{min-height:50px;flex:none;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.top .emp{font-weight:600;font-size:13px}
+.top .crumb{color:var(--muted);font-size:12.5px}
+.top .sp{flex:1}
+.bell{position:relative;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.bell b{position:absolute;top:-5px;right:-5px;background:var(--bad);color:#fff;font-size:10px;border-radius:999px;padding:0 5px}
+.content{flex:1;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.content h2{font-family:var(--f-disp);font-size:18px;margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.row>*{min-width:0}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.card>.hd{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;flex-wrap:wrap}
+.card>.hd .sp{flex:1}
+.card>.bd{padding:10px 12px}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+.mut{color:var(--muted)} .sm{font-size:11.5px}
+.pill{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;font-weight:600;white-space:nowrap}
+.p-warn{background:var(--warn-soft);color:var(--warn)} .p-ok{background:var(--ok-soft);color:var(--ok)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-br{background:var(--brand-soft);color:var(--brand-ink)} .p-mu{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.btn{all:unset;cursor:pointer;padding:6px 11px;border-radius:8px;font-weight:600;font-size:12.5px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.btn.pri{background:var(--brand);color:var(--brand-fg);border-color:var(--brand)}
+.btn.sm{padding:3px 8px;font-size:11.5px}
+.btn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.lnk{color:var(--brand-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-family:var(--f-disp);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:11.5px}
+.up{color:var(--ok)} .dn{color:var(--bad)}
+.bar{height:7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.alert{border:1px solid var(--warn);background:var(--warn-soft);color:var(--fg);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.alert b{color:var(--warn)}
+.alert.ok{border-color:var(--ok);background:var(--ok-soft)} .alert.ok b{color:var(--ok)}
+.alert.bad{border-color:var(--bad);background:var(--bad-soft)} .alert.bad b{color:var(--bad)}
+svg text{fill:var(--muted);font-family:var(--f-body);font-size:10.5px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:9px}
+.msg{max-width:94%;padding:8px 11px;border-radius:12px;font-size:13px;min-width:0}
+.msg.u{align-self:flex-end;background:var(--brand);color:var(--brand-fg);border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg p{margin:0 0 6px} .msg p:last-child{margin:0}
+.tool{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+.tool::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.sugs{display:flex;flex-wrap:wrap;gap:6px}
+.sug{font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px}
+.composer{display:flex;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;background:var(--surface);color:var(--muted);font-size:13px;align-items:center}
+.composer span{flex:1}
+details{font-size:12px} summary{cursor:pointer;color:var(--brand-ink);font-weight:600}
+.why{font-size:12.5px}
+.src{font-size:11.5px;color:var(--muted)}
+.act{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:start}
+.act:last-child{border-bottom:0}
+.score{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-disp);font-weight:600;font-size:15px;background:var(--brand-soft);color:var(--brand-ink)}
+.act h4{margin:0 0 2px;font-size:13.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipf{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface)}
+.chipf.on{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.phone{width:300px;flex:none;border:6px solid var(--fg);border-radius:30px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.phone .ph{padding:12px;text-align:center;border-bottom:1px solid var(--line)}
+.phone .pb{padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.wave{display:flex;gap:2px;align-items:center;justify-content:center;height:22px}
+.wave i{width:3px;border-radius:2px;background:var(--brand)}
+.shop{flex:1;min-width:0;background:var(--surface);position:relative;min-height:540px}
+.widget{position:absolute;right:14px;bottom:14px;width:340px;max-width:calc(100% - 28px);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.widget .wh{background:var(--brand);color:var(--brand-fg);padding:10px 12px;font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}
+.widget .wb{padding:10px;display:flex;flex-direction:column;gap:8px;max-height:400px;overflow:auto}
+.prod{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--surface);font-size:12px}
+.prod i{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--brand-soft),var(--surface-2));display:block}
+.week{display:grid;grid-template-columns:44px repeat(5,minmax(90px,1fr));font-size:11.5px;min-width:560px}
+.week .h{padding:6px;font-weight:600;border-bottom:1px solid var(--line);text-align:center}
+.week .t{color:var(--muted);padding:0 4px;height:44px;border-top:1px dashed var(--line);text-align:right}
+.week .c{border-left:1px solid var(--line);border-top:1px dashed var(--line);height:44px;position:relative}
+.ev{position:absolute;left:3px;right:3px;border-radius:6px;padding:3px 5px;font-size:11px;line-height:1.25;overflow:hidden;z-index:1}
+.ev.v{background:var(--brand-soft);color:var(--brand-ink);border-left:3px solid var(--brand)}
+.ev.r{background:color-mix(in srgb,var(--s2) 18%,var(--surface));border-left:3px solid var(--s2)}
+.ev.p{background:var(--surface);border:1.5px dashed var(--brand);color:var(--brand-ink)}
+.mail{border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12.5px}
+.mail .mh{padding:8px 10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.mail .mh span:nth-child(odd){color:var(--muted)}
+.mail .mb{padding:10px}
+.mail .mb p{margin:0 0 8px}
+.funnel{display:flex;flex-direction:column;gap:5px}
+.funnel div{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px}
+.funnel i{height:16px;border-radius:4px;background:var(--brand);display:block}
+.stack{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);width:110px}
+.stack i{display:block;height:100%}
+@media (max-width:900px){
+  .side{display:none}
+  .notes{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phone{width:100%}
+  .widget{position:static;width:auto;max-width:none;margin:12px}
+  .shop{min-height:0}
+}
+@media (max-width:560px){
+  h1{font-size:22px}
+  .content{padding:12px}
+  .act{grid-template-columns:auto 1fr}
+  .act .btns{grid-column:1/-1}
+}
+</style></head><body><div class="wrap">
+<header>
+  <h1>Nuevas funciones de IA en EslaGest · mockups</h1>
+  <p class="intro">Una pantalla por función de la propuesta. Datos inventados de la empresa de ejemplo «Distribuciones Esla». Nada de esto está implementado: sirve para elegir y pedir cambios. Toca cada pestaña.</p>
+</header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<div class="notes" id="notes"></div>
+<main id="stage"></main>
+</div>
+
+<template id="shell">
+<div class="app">
+  <aside class="side">
+    <div class="logo"><i></i>EslaGest</div>
+    <div class="grp">Ventas</div><nav class="nav"><a>Clientes</a><a>Documentos</a><a data-n="tpv">TPV</a></nav>
+    <div class="grp">Comercial</div><nav class="nav"><a data-n="crm">CRM</a><a data-n="pros">Prospección</a><a data-n="camp">Campañas</a><a data-n="agenda">Mi semana</a></nav>
+    <div class="grp">Compras y almacén</div><nav class="nav"><a data-n="rep">Reposición</a><a data-n="rap">Rápeles</a><a data-n="rut">Reparto</a></nav>
+    <div class="grp">Finanzas</div><nav class="nav"><a data-n="bi">Cuadro de mando</a><a data-n="tes">Tesorería</a></nav>
+    <div class="grp">Canales IA</div><nav class="nav"><a data-n="voz">Pedidos por voz</a><a data-n="bot">Chatbot tienda</a></nav>
+  </aside>
+  <div class="main">
+    <div class="top"><span class="emp">Distribuciones Esla</span><span class="crumb"></span><span class="sp"></span><span class="bell" title="Avisos">🔔<b>3</b></span></div>
+    <div class="content"></div>
+  </div>
+</div>
+</template>
+
+<script>
+const M = [];
+const eur = n => n.toLocaleString('es-ES',{minimumFractionDigits:0,maximumFractionDigits:0,useGrouping:'always'})+' €';
+
+/* ---------- 1. BI conversacional ---------- */
+M.push({id:'bi',k:'m',kl:'A medias',t:'1 · BI con gráficas',crumb:'Asistente IA (ampliado)',
+notes:{ves:'El asistente dibuja la gráfica en el chat, con la tabla y cómo se ha calculado.',calc:'La IA solo elige parámetros; la cifra sale de los informes a medida de EslaGest.',dec:'¿Gráfica dentro del chat o abrir el cuadro de mando ya filtrado?'},
+html:()=>{
+  const fam=['Bebidas','Limpieza','Alimentación','Papelería','Menaje'];
+  const d={2024:[412,233,388,96,71],2025:[455,248,402,88,79],2026:[498,262,371,84,93]};
+  const W=560,H=210,p=34,gw=(W-p-10)/fam.length,bw=gw/4.2,max=520;
+  let s=`<svg viewBox="0 0 ${W} ${H+26}" width="100%" role="img" aria-label="Ventas por familia 2024-2026">`;
+  [0,100,200,300,400,500].forEach(v=>{const y=H-v/max*H+6;s+=`<line x1="${p}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${p-6}" y="${y+3}" text-anchor="end">${v}</text>`});
+  const col={2024:'var(--s3)',2025:'var(--s2)',2026:'var(--s1)'};
+  fam.forEach((f,i)=>{[2024,2025,2026].forEach((y,j)=>{const v=d[y][i],h=v/max*H,x=p+8+i*gw+j*(bw+2);s+=`<rect x="${x}" y="${H-h+6}" width="${bw}" height="${h}" rx="2" fill="${col[y]}"><title>${f} ${y}: ${v} mil €</title></rect>`});s+=`<text x="${p+8+i*gw+1.6*bw}" y="${H+22}" text-anchor="middle">${f}</text>`});
+  s+='</svg>';
+  return `<div class="row" style="justify-content:center"><div class="card" style="flex:1 1 640px;max-width:760px">
+  <div class="hd">✦ Asistente <span class="sp"></span><span class="pill p-br">Ampliado</span></div>
+  <div class="bd chat">
+   <div class="msg u">Gráfica de ventas de los últimos tres años por familia</div>
+   <div class="tool">Informe a medida · ventas por familia · 2024–2026 (hasta noviembre)</div>
+   <div class="msg a" style="max-width:100%;width:100%">
+    <p><b>Bebidas y Menaje crecen; Alimentación cae un 7,7 % en 2026</b> (371 mil € frente a 402 mil € en 2025, mismo periodo).</p>
+    <div class="legend"><span><i style="background:var(--s3)"></i>2024</span><span><i style="background:var(--s2)"></i>2025</span><span><i style="background:var(--s1)"></i>2026</span><span>miles de €, sin IVA</span></div>
+    ${s}
+    <div class="scrollx"><table><tr><th>Familia</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026</th><th class="n">Var. 26/25</th></tr>
+    ${fam.map((f,i)=>{const v=(d[2026][i]/d[2025][i]-1)*100;return `<tr><td>${f}</td><td class="n">${d[2024][i]}</td><td class="n">${d[2025][i]}</td><td class="n">${d[2026][i]}</td><td class="n ${v<0?'dn':'up'}">${v>0?'+':''}${v.toFixed(1).replace('.',',')} %</td></tr>`}).join('')}</table></div>
+    <details><summary>Cómo se ha calculado</summary><p class="mut" style="margin:6px 0 0">Fuente: facturas de venta emitidas. Periodo: 1 ene – 30 nov de cada año. Base imponible sin IVA. Abonos y devoluciones restados. Sin tickets de TPV (actívalo si quieres incluirlos).</p></details>
+    <div class="btns" style="margin-top:8px"><button class="btn pri">Guardar como informe</button><button class="btn">Exportar Excel</button><button class="btn">PDF</button><button class="btn">Abrir en cuadro de mando</button></div>
+   </div>
+   <div class="sugs"><span class="sug">¿Por qué baja Alimentación?</span><span class="sug">Desglósalo por comercial</span><span class="sug">Ahora con margen</span><span class="sug">¿Qué rápel llevo con cada proveedor?</span></div>
+   <div class="composer"><span>Pregunta lo que quieras sobre tu empresa…</span><button class="btn pri sm">Enviar</button></div>
+  </div></div></div>`}});
+
+/* ---------- 2. Rápeles ---------- */
+M.push({id:'rap',k:'m',kl:'Nuevo módulo',t:'2 · Rápeles',crumb:'Compras › Rápeles',
+notes:{ves:'Acuerdos por proveedor o cliente, lo acumulado, el tramo alcanzado y lo que falta para el siguiente.',calc:'Regla fija por acuerdo (periodo, base, familias, tramos). La IA solo lo consulta.',dec:'¿Rápeles solo de compras al principio, o también los que das a clientes?'},
+html:()=>{
+ const r=[['Bebidas del Norte S.A.','Compras','Anual 2026',96400,'3 %',2892,100000,'4 %',3600,'Probable'],
+  ['Higiene Profesional SL','Compras','Anual 2026',61200,'2 %',1224,75000,'3 %',13800,'Dudoso'],
+  ['Papeles Ibéricos SA','Compras','T4 2026',18350,'—',0,20000,'1,5 %',1650,'Probable'],
+  ['Supermercados Vega','Ventas (cliente)','Anual 2026',142800,'2,5 %',3570,150000,'3 %',7200,'Probable']];
+ return `<div class="row"><h2>Rápeles</h2><span class="sp" style="flex:1"></span><button class="btn">Nuevo acuerdo</button><button class="btn pri">Liquidar periodo</button></div>
+ <div class="kpis"><div class="kpi"><div class="l">A cobrar de proveedores</div><div class="v">${eur(4116)}</div><div class="d mut">acumulado a hoy</div></div>
+ <div class="kpi"><div class="l">A pagar a clientes</div><div class="v">${eur(3570)}</div><div class="d mut">acumulado a hoy</div></div>
+ <div class="kpi"><div class="l">Tramos cerca</div><div class="v">2</div><div class="d up">menos de 5.000 € para subir</div></div>
+ <div class="kpi"><div class="l">Previsión al cierre</div><div class="v">${eur(6480)}</div><div class="d mut">proveedores, escenario esperado</div></div></div>
+ <div class="alert"><span>💡</span><div><b>Te faltan 3.600 € de compras a Bebidas del Norte para pasar del 3 % al 4 %.</b> Subir de tramo aplica el 4 % a todo el año: +964 € de rápel. Tienes en reposición sugerida 2.900 € de sus artículos para enero; adelantarlos a diciembre casi lo cubre.</div></div>
+ <div class="card scrollx"><table><tr><th>Acuerdo</th><th>Tipo</th><th>Periodo</th><th class="n">Base acumulada</th><th class="n">Tramo</th><th class="n">Rápel</th><th>Hacia el siguiente tramo</th><th>Al cierre</th></tr>
+ ${r.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td class="n">${eur(x[3])}</td><td class="n">${x[4]}</td><td class="n">${eur(x[5])}</td><td><div class="bar"><i style="width:${Math.min(100,x[3]/x[6]*100)}%"></i></div><span class="sm mut">faltan ${eur(x[8])} para ${x[7]}</span></td><td><span class="pill ${x[9]=='Probable'?'p-ok':'p-warn'}">${x[9]}</span></td></tr>`).join('')}
+ </table></div>
+ <div class="card"><div class="hd">Acuerdo · Bebidas del Norte S.A.<span class="sp"></span><button class="btn sm">Editar</button></div><div class="bd row sm">
+  <div><div class="mut">Base</div>Compras sin IVA, restando abonos</div><div><div class="mut">Incluye</div>Familias Bebidas y Aguas</div>
+  <div><div class="mut">Tramos</div>2 % desde 50.000 € · 3 % desde 80.000 € · 4 % desde 100.000 €</div><div><div class="mut">Liquidación</div>Abono del proveedor en enero</div></div></div>`}});
+
+/* ---------- 3. Inteligencia comercial ---------- */
+M.push({id:'crm',k:'m',kl:'A medias',t:'3 · Acciones comerciales',crumb:'Comercial › Mis acciones de hoy',
+notes:{ves:'Lista priorizada con el motivo de cada acción, enlace al origen y botón para actuar.',calc:'Puntuación por reglas visibles (valor × urgencia × probabilidad). La IA redacta motivo y mensajes.',dec:'¿Lista diaria en el CRM, aviso en el asistente, o un correo cada mañana?'},
+html:()=>{
+ const a=[[92,'Presupuesto a retomar','p-warn','Bar Restaurante La Plaza','Presupuesto P-2026-0412 de 8.450 € (cafetera y menaje) sin respuesta desde hace 41 días. Lo abriste en la visita del 2 de octubre y dijeron «después del puente».','Presupuesto P-2026-0412 · visita 02/10','Redactar seguimiento'],
+  [87,'Cliente que se enfría','p-bad','Hostal Miramar','Compras del último trimestre: 3.120 € frente a 6.880 € el mismo trimestre de 2025 (−55 %). Dejó de pedir agua mineral y detergente industrial en septiembre.','Facturas 2025–2026 · 14 artículos','Llamar'],
+  [74,'Sin visitar','p-mu','Cafetería Los Arcos','Cliente activo (11.900 € este año) sin visita ni llamada registrada desde el 12 de junio (185 días).','Agenda CRM · última actividad 12/06','Planificar visita'],
+  [68,'Mejora que ofrecer','p-br','Panadería Sanz','Compra el lavavajillas LV-40, descatalogado en 2027. El 72 % de clientes parecidos ya usa el LV-60. Inferido: no consta una necesidad confirmada.','Ficha de artículo LV-40 · 9 clientes parecidos','Preparar oferta'],
+  [61,'Compra habitual que falta','p-mu','Residencia El Pinar','Pedía guantes de nitrilo cada 30 días; lleva 67 días sin pedirlos.','Historial de pedidos · 12 pedidos','Crear tarea']];
+ return `<div class="row"><h2>Mis acciones de hoy</h2><span style="flex:1"></span><span class="mut sm">Laura Martín · comercial zona centro</span></div>
+ <div class="chips"><span class="chipf on">Todas (12)</span><span class="chipf">Presupuestos (4)</span><span class="chipf">Se enfrían (3)</span><span class="chipf">Sin visitar (3)</span><span class="chipf">Mejoras (2)</span></div>
+ <div class="card">${a.map(x=>`<div class="act"><div class="score" title="Puntuación">${x[0]}</div>
+  <div><div class="row" style="gap:6px;align-items:center"><h4>${x[3]}</h4><span class="pill ${x[2]}">${x[1]}</span></div><div class="why">${x[4]}</div><div class="src">Origen: <span class="lnk">${x[5]}</span></div></div>
+  <div class="btns"><button class="btn pri sm">${x[6]}</button><button class="btn sm">Posponer</button><button class="btn sm">Descartar</button></div></div>`).join('')}</div>
+ <div class="card"><div class="hd">Borrador generado · seguimiento a Bar Restaurante La Plaza<span class="sp"></span><span class="pill p-warn">Pendiente de tu revisión</span></div>
+ <div class="bd sm"><p style="margin:0 0 6px">Hola, Andrés: te escribo por el presupuesto de la cafetera y el menaje que vimos en octubre. Si te viene bien, puedo pasarme el jueves por la mañana y lo ajustamos; mantengo los precios hasta el 31 de diciembre.</p>
+ <div class="btns"><button class="btn pri sm">Enviar desde mi correo</button><button class="btn sm">Editar</button><button class="btn sm">Registrar como llamada</button></div></div></div>`}});
+
+/* ---------- 4. Alertas de liquidez ---------- */
+M.push({id:'tes',k:'m',kl:'A medias',t:'4 · Alertas de liquidez',crumb:'Finanzas › Tesorería › Previsión',
+notes:{ves:'Previsión a 90 días con tres escenarios, el saldo mínimo y qué hacer si se cruza.',calc:'Saldos bancarios + cobros y pagos + previsiones + impuestos. El escenario prudente usa el retraso real de cada cliente.',dec:'¿Qué saldo mínimo y a quién avisar (gerencia, administración)?'},
+html:()=>{
+ const W=640,H=200,p=46,n=13,mx=90,mn=-10;
+ const esp=[62,58,71,64,49,55,60,44,52,66,61,70,74],pru=[62,54,63,52,35,38,41,24,31,44,39,47,52],pes=[62,50,55,41,22,22,23,6,12,25,19,27,31];
+ const X=i=>p+i*(W-p-10)/(n-1),Y=v=>8+(mx-v)/(mx-mn)*H;
+ const path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ let s=`<svg viewBox="0 0 ${W} ${H+30}" width="100%" role="img" aria-label="Previsión de saldo a 90 días">`;
+ [0,20,40,60,80].forEach(v=>s+=`<line x1="${p}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${p-6}" y="${Y(v)+3}" text-anchor="end">${v} k€</text>`);
+ s+=`<rect x="${p}" y="${Y(30)}" width="${W-p}" height="${Y(mn)-Y(30)}" fill="var(--bad)" opacity=".07"/><line x1="${p}" x2="${W}" y1="${Y(30)}" y2="${Y(30)}" stroke="var(--bad)" stroke-dasharray="5 4"/><text x="${W-4}" y="${Y(30)-5}" text-anchor="end" style="fill:var(--bad)">Saldo mínimo 30 k€</text>`;
+ s+=`<path d="${path(pes)}" fill="none" stroke="var(--s3)" stroke-width="2"/><path d="${path(pru)}" fill="none" stroke="var(--s2)" stroke-width="2"/><path d="${path(esp)}" fill="none" stroke="var(--s1)" stroke-width="2.5"/>`;
+ s+=`<circle cx="${X(7)}" cy="${Y(24)}" r="4" fill="var(--bad)"/><text x="${X(7)}" y="${Y(24)+16}" text-anchor="middle" style="fill:var(--bad);font-weight:600">2 feb · 24 k€</text>`;
+ ['15 dic','29 dic','12 ene','26 ene','9 feb','23 feb','9 mar'].forEach((l,i)=>s+=`<text x="${X(i*2)}" y="${H+26}" text-anchor="middle">${l}</text>`);
+ s+='</svg>';
+ return `<div class="alert bad"><span>⚠️</span><div><b>Posible tensión de liquidez el 2 de febrero.</b> En el escenario prudente el saldo baja a 24.000 €, por debajo de tu mínimo de 30.000 €. Coinciden el pago del modelo 303 (18.400 €), la nómina y dos pagos a proveedores, mientras tres clientes que suelen pagar tarde tienen 21.700 € pendientes.</div></div>
+ <div class="row"><div class="card" style="flex:2 1 520px"><div class="hd">Previsión de saldo · próximos 90 días<span class="sp"></span><span class="legend"><span><i style="background:var(--s1)"></i>Esperado</span><span><i style="background:var(--s2)"></i>Prudente</span><span><i style="background:var(--s3)"></i>Pesimista</span></span></div><div class="bd">${s}
+ <div class="sm mut">Saldo hoy 62.140 € en 2 cuentas (sincronizado por PSD2 hace 3 h). Prudente: cada cliente paga con su retraso medio. Pesimista: los 5 mayores cobros se retrasan 30 días.</div></div></div>
+ <div class="card" style="flex:1 1 280px"><div class="hd">Qué puedes hacer</div><div class="bd col" style="gap:10px">
+  <div><b>Reclamar 3 cobros vencidos</b> <span class="pill p-ok">+21.700 €</span><div class="sm mut">Hostal Miramar, Catering Ruiz y Bar Sol. Borradores de correo listos.</div><button class="btn pri sm" style="margin-top:4px">Ver borradores</button></div>
+  <div><b>Adelantar la remesa de enero al 25 de enero</b> <span class="pill p-ok">+14.300 €</span><div class="sm mut">32 recibos domiciliados.</div><button class="btn sm" style="margin-top:4px">Preparar remesa</button></div>
+  <div><b>Mover 2 pagos a proveedor al 10 de febrero</b> <span class="pill p-ok">+9.800 €</span><div class="sm mut">Sus condiciones permiten 60 días.</div><button class="btn sm" style="margin-top:4px">Revisar</button></div>
+ </div></div></div>
+ <div class="card"><div class="hd">Avisos configurados</div><div class="bd sm">Saldo mínimo 30.000 € · Se calcula cada noche · Avisar a: gerencia (correo + campana), administración (campana) · Antelación: 60 días</div></div>`}});
+
+/* ---------- 5. Voz ---------- */
+M.push({id:'voz',k:'n',kl:'Nuevo',t:'5 · Pedidos por voz',crumb:'Canales IA › Pedidos por revisar',
+notes:{ves:'La llamada en curso tal como la ve el usuario, y el pedido que queda en la bandeja para revisar.',calc:'Precios y stock salen de EslaGest en cada pregunta. Sin cliente identificado no hay precios.',dec:'¿Se confirma al cliente por SMS, correo o con una llamada de vuelta?'},
+html:()=>{
+ const w=[6,12,18,9,14,20,11,7,16,10,5,13,19,8,12];
+ return `<div class="row">
+ <div class="phone"><div class="ph"><div class="mut sm">Llamada entrante · 912 34 56 78</div><b>Bar Restaurante La Plaza</b><div class="sm mut">Identificado por el número · 02:14</div><div class="wave">${w.map(h=>`<i style="height:${h}px"></i>`).join('')}</div></div>
+ <div class="pb">
+  <div class="msg a">Buenos días, Distribuciones Esla. ¿Es usted Andrés, de La Plaza?</div>
+  <div class="msg u">Sí. Quería lo de siempre y además dos cajas de vasos de sidra.</div>
+  <div class="tool">Último pedido de La Plaza · 6 líneas</div>
+  <div class="tool">Stock y tarifa del cliente · VS-SIDRA-6</div>
+  <div class="msg a">Le preparo lo del último pedido: 10 cajas de agua, 6 de refresco de cola… Los vasos de sidra salen a 14,20 € la caja con su tarifa y tenemos 35 cajas. ¿Se lo dejo así?</div>
+  <div class="msg u">Perfecto, y que lo traigan el jueves.</div>
+  <div class="msg a">Anotado para el jueves. Un compañero lo revisa y le llega la confirmación por SMS.</div>
+ </div></div>
+ <div class="col" style="flex:1 1 380px">
+  <div class="row" style="align-items:center"><h2>Pedidos por revisar</h2><span class="pill p-warn">3 pendientes</span></div>
+  <div class="card"><div class="hd">Pedido por voz · Bar Restaurante La Plaza<span class="sp"></span><span class="pill p-br">Origen: IA voz</span></div><div class="bd col" style="gap:8px">
+   <div class="scrollx"><table><tr><th>Artículo</th><th class="n">Cant.</th><th class="n">Precio</th><th>Comprobación</th></tr>
+   <tr><td>Agua mineral 1,5 L (caja 6)</td><td class="n">10</td><td class="n">2,90</td><td><span class="pill p-ok">Stock OK</span></td></tr>
+   <tr><td>Refresco cola 33 cl (caja 24)</td><td class="n">6</td><td class="n">11,40</td><td><span class="pill p-ok">Stock OK</span></td></tr>
+   <tr><td>Servilletas 30×30 (pack 1000)</td><td class="n">2</td><td class="n">8,75</td><td><span class="pill p-ok">Stock OK</span></td></tr>
+   <tr><td>Vasos sidra (caja 6)</td><td class="n">2</td><td class="n">14,20</td><td><span class="pill p-br">Nuevo en su pedido</span></td></tr>
+   <tr><td>Detergente lavavajillas 10 L</td><td class="n">1</td><td class="n">23,50</td><td><span class="pill p-warn">Quedan 2 · revisar</span></td></tr></table></div>
+   <div class="sm">Entrega pedida: <b>jueves 17 dic</b> (está en su ruta de los jueves) · Total 197,85 € + IVA</div>
+   <details><summary>Transcripción y grabación (2:14)</summary><p class="mut">Andrés pide «lo de siempre» más dos cajas de vasos de sidra, entrega el jueves…</p></details>
+   <div class="btns"><button class="btn pri">Confirmar y crear pedido</button><button class="btn">Pasar a albarán</button><button class="btn">Editar</button><button class="btn">Llamar al cliente</button></div>
+  </div></div>
+  <div class="card"><div class="bd sm row" style="justify-content:space-between"><span><b>Hoy:</b> 14 llamadas · 9 pedidos · 3 pasadas a persona · 2 recados</span><span class="mut">Tiempo medio 2:40</span></div></div>
+ </div></div>`}});
+
+/* ---------- 6. Chatbot tienda ---------- */
+M.push({id:'bot',k:'n',kl:'Nuevo',t:'6 · Chatbot tienda',crumb:'Vista de la tienda online del cliente',
+notes:{ves:'La web de la tienda con el chat abierto. Al identificarse, el comprador ve sus precios.',calc:'Catálogo, precios y stock de EslaGest en tiempo real. El pedido entra por la integración de tiendas.',dec:'¿Cómo se identifica el cliente: enlace al correo o la cuenta de la tienda?'},
+html:()=>`<div class="app" style="min-height:0;box-shadow:none"><div class="shop">
+ <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b style="font-family:var(--f-disp);font-size:18px">esla<span style="color:var(--brand)">shop</span></b><span class="mut sm">Hostelería · Limpieza · Alimentación</span><span style="flex:1"></span><span class="sm">Mi cuenta · Cesta (0)</span></div>
+ <div style="padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;max-width:560px">
+  ${['Cafetera 2 grupos','Vasos sidra','Detergente 10 L','Servilletas','Agua 1,5 L','Copa balón'].map(x=>`<div class="card"><div style="height:80px;background:linear-gradient(135deg,var(--brand-soft),var(--surface-2));border-radius:10px 10px 0 0"></div><div class="bd sm"><b>${x}</b><div class="mut">Ver precio</div></div></div>`).join('')}
+ </div>
+ <div class="widget"><div class="wh">💬 Asistente de Esla Shop<span style="flex:1"></span>✕</div><div class="wb">
+  <div class="msg u">Busco una cafetera para un bar pequeño, que no pase de 2.000 €</div>
+  <div class="msg a">Te propongo estas dos, las dos con dos grupos y disponibles para envío en 48 h:</div>
+  <div class="prod"><i></i><div><b>Cafetera Brío 2G</b><div class="mut">Depósito 11 L · 3.200 W</div></div><div class="n"><b>1.690 €</b><div class="mut sm">8 uds.</div></div></div>
+  <div class="prod"><i></i><div><b>Cafetera Duo Compact</b><div class="mut">Depósito 8 L · 2.800 W</div></div><div class="n"><b>1.390 €</b><div class="mut sm">Quedan 2</div></div></div>
+  <div class="msg u">Soy cliente, ¿tengo algún precio especial?</div>
+  <div class="msg a">Te envío un enlace a tu correo para identificarte. Con tu cuenta verás tus precios y podrás repetir pedidos.</div>
+  <div class="alert ok" style="font-size:12px"><span>✓</span><div><b>Identificado: Bar Restaurante La Plaza.</b> Tu precio de la Brío 2G es 1.521 € (10 % de dto.). ¿La añado a tu pedido?</div></div>
+  <div class="btns"><button class="btn pri sm">Añadir a la cesta</button><button class="btn sm">Hablar con una persona</button></div>
+  <div class="composer"><span>Escribe tu pregunta…</span></div>
+ </div></div>
+</div></div>`});
+
+/* ---------- 7. Reposición ---------- */
+M.push({id:'rep',k:'n',kl:'Nuevo',t:'7 · Reposición sugerida',crumb:'Compras › Reposición sugerida',
+notes:{ves:'Qué comprar, cuánto y cuándo, agrupado por proveedor, con la previsión y su rango.',calc:'Previsión estadística con estacionalidad + plazo del proveedor + stock de seguridad al 95 %.',dec:'¿Crear pedidos de compra en borrador automáticamente o solo sugerir?'},
+html:()=>{
+ const W=520,H=150,p=34;const hist=[42,38,45,51,47,55,62,58,49,44,40,46],fc=[[48,40,56],[53,43,63],[60,47,73],[66,51,81]];
+ const all=hist.length+fc.length,X=i=>p+i*(W-p-8)/(all-1),Y=v=>6+(90-v)/90*H;
+ let band='M'+fc.map((f,i)=>X(hist.length+i)+' '+Y(f[2])).join(' L')+' L'+fc.slice().reverse().map((f,i)=>X(hist.length+fc.length-1-i)+' '+Y(f[1])).join(' L')+'Z';
+ band=band.replace('M','M'+X(hist.length-1)+' '+Y(hist.at(-1))+' L');
+ let s=`<svg viewBox="0 0 ${W} ${H+26}" width="100%" role="img" aria-label="Ventas semanales y previsión">`;
+ [0,30,60,90].forEach(v=>s+=`<line x1="${p}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${p-5}" y="${Y(v)+3}" text-anchor="end">${v}</text>`);
+ s+=`<path d="${band}" fill="var(--s1)" opacity=".15"/>`;
+ s+=`<path d="${hist.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ')}" fill="none" stroke="var(--s2)" stroke-width="2"/>`;
+ s+=`<path d="M${X(hist.length-1)} ${Y(hist.at(-1))} ${fc.map((f,i)=>'L'+X(hist.length+i)+' '+Y(f[0])).join(' ')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ s+=`<line x1="${p}" x2="${W}" y1="${Y(34)}" y2="${Y(34)}" stroke="var(--warn)" stroke-dasharray="3 3"/><text x="${W-4}" y="${Y(34)-4}" text-anchor="end" style="fill:var(--warn)">punto de pedido 34</text>`;
+ s+=`<text x="${X(0)}" y="${H+22}">sep</text><text x="${X(hist.length-1)}" y="${H+22}" text-anchor="middle">hoy</text><text x="${X(all-1)}" y="${H+22}" text-anchor="end">10 ene</text></svg>`;
+ const r=[['Bebidas del Norte',[['Agua mineral 1,5 L (caja 6)',41,'53–81',34,180,'16 dic','Alta'],['Refresco cola 33 cl (caja 24)',22,'28–40',25,60,'18 dic','Media']]],
+  ['Higiene Profesional',[['Detergente lavavajillas 10 L',2,'9–15',6,20,'hoy','Rotura en 3 días'],['Guantes nitrilo M (caja 100)',14,'10–18',8,0,'—','Cubierto']]],
+  ['Papeles Ibéricos',[['Servilletas 30×30 (pack 1000)',19,'15–24',12,24,'21 dic','Poco histórico']]]];
+ return `<div class="row" style="align-items:center"><h2>Reposición sugerida</h2><span style="flex:1"></span><span class="chipf">Almacén: Central</span><span class="chipf">Horizonte: 4 semanas</span><button class="btn pri">Crear 3 pedidos de compra (borrador)</button></div>
+ <div class="kpis"><div class="kpi"><div class="l">Roturas previstas</div><div class="v dn">2</div><div class="d">si no pides antes del viernes</div></div><div class="kpi"><div class="l">Exceso de stock</div><div class="v">${eur(8940)}</div><div class="d mut">14 artículos con más de 6 meses</div></div><div class="kpi"><div class="l">Nivel de servicio</div><div class="v">96,1 %</div><div class="d up">+2,3 pts desde que se usa</div></div><div class="kpi"><div class="l">Propuesta total</div><div class="v">${eur(6215)}</div><div class="d mut">3 proveedores</div></div></div>
+ <div class="row"><div class="card scrollx" style="flex:2 1 560px"><table><tr><th>Artículo</th><th class="n">Stock</th><th class="n">Previsión 4 sem.</th><th class="n">Punto pedido</th><th class="n">Pedir</th><th>Antes del</th><th></th></tr>
+ ${r.map(([pv,l])=>`<tr><td colspan="7" style="background:var(--surface-2);font-weight:600">${pv}</td></tr>`+l.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${x[2]}</td><td class="n">${x[3]}</td><td class="n"><b>${x[4]||'—'}</b></td><td>${x[5]}</td><td><span class="pill ${x[6].startsWith('Rotura')?'p-bad':x[6]=='Cubierto'?'p-ok':x[6]=='Poco histórico'?'p-mu':'p-warn'}">${x[6]}</span></td></tr>`).join('')).join('')}</table></div>
+ <div class="card" style="flex:1 1 320px"><div class="hd">Agua mineral 1,5 L · ventas semanales</div><div class="bd">${s}<div class="legend"><span><i style="background:var(--s2)"></i>Real</span><span><i style="background:var(--s1)"></i>Previsión (rango 80 %)</span></div><p class="sm" style="margin:6px 0 0">Navidad sube la demanda un 25–30 % como en 2024 y 2025. Plazo del proveedor: 5 días. Propuesta: 180 cajas (3 palés) antes del 16 de diciembre.</p><details><summary>Marcar algo que deforma la previsión</summary><p class="mut">Promoción, artículo nuevo, sustituto, rotura pasada…</p></details></div></div></div>`}});
+
+/* ---------- 8. Rutas ---------- */
+M.push({id:'rut',k:'n',kl:'Nuevo',t:'8 · Rutas y visitas',crumb:'Reparto › Hoja de reparto R-1217-02',
+notes:{ves:'La hoja de reparto de siempre con el botón «Optimizar orden» y el antes y después.',calc:'Route Optimization de Google Maps con horarios de recepción y capacidad de la furgoneta.',dec:'¿Rutas de reparto y visitas comerciales juntas o como dos módulos?'},
+html:()=>{
+ const pts=[[40,190],[120,60],[210,150],[300,40],[360,175],[450,90],[520,160],[180,230],[400,240]];
+ const before=[0,1,2,3,4,5,6,7,8,0],after=[0,7,2,1,3,5,6,8,4,0];
+ const mk=(ord,col,dash)=>`<path d="${ord.map((k,i)=>(i?'L':'M')+pts[k][0]+' '+pts[k][1]).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round"/>`;
+ let s=`<svg viewBox="0 0 560 270" width="100%" role="img" aria-label="Ruta antes y después de optimizar" style="background:var(--surface-2);border-radius:8px">`;
+ for(let i=0;i<8;i++)s+=`<line x1="${i*80}" x2="${i*80+40}" y1="0" y2="270" stroke="var(--line)"/><line x1="0" x2="560" y1="${i*40}" y2="${i*40+15}" stroke="var(--line)"/>`;
+ s+=mk(before,'var(--s3)',true)+mk(after,'var(--s1)');
+ pts.forEach((q,i)=>s+=i?`<circle cx="${q[0]}" cy="${q[1]}" r="10" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/><text x="${q[0]}" y="${q[1]+3.5}" text-anchor="middle" style="fill:var(--fg);font-weight:600">${after.indexOf(i)}</text>`:`<rect x="${q[0]-11}" y="${q[1]-11}" width="22" height="22" rx="5" fill="var(--brand)"/><text x="${q[0]}" y="${q[1]+4}" text-anchor="middle" style="fill:var(--brand-fg);font-weight:700">A</text>`);
+ s+='</svg>';
+ const st=[['Residencia El Pinar','8:00–10:00','8:24'],['Panadería Sanz','antes de 10:00','8:51'],['Bar Restaurante La Plaza','9:00–12:00','9:20'],['Cafetería Los Arcos','—','9:48'],['Hostal Miramar','10:00–13:00','10:30'],['Catering Ruiz','—','11:05'],['Supermercados Vega','12:00–14:00','12:10'],['Bar Sol','desde 12:30','12:41']];
+ return `<div class="row" style="align-items:center"><h2>Hoja R-1217-02 · Jueves 17 dic · Furgoneta 2</h2><span style="flex:1"></span><span class="chipf on">Reparto</span><span class="chipf">Visitas comerciales</span></div>
+ <div class="alert ok"><span>✓</span><div><b>Orden optimizado: 61 km en vez de 88 km, y vuelta a las 13:20 en vez de 14:45.</b> Cumple los 5 horarios de recepción (antes se incumplían 2). Carga: 640 de 900 kg.</div></div>
+ <div class="row"><div class="card" style="flex:3 1 480px"><div class="bd">${s}<div class="legend" style="margin-top:6px"><span><i style="background:var(--s3)"></i>Orden actual (88 km)</span><span><i style="background:var(--s1)"></i>Orden propuesto (61 km)</span><span>A = almacén</span></div></div></div>
+ <div class="card scrollx" style="flex:2 1 300px"><table><tr><th>#</th><th>Parada</th><th>Recibe</th><th class="n">Llegada</th></tr>${st.map((x,i)=>`<tr><td>${i+1}</td><td>${x[0]}</td><td class="mut">${x[1]}</td><td class="n">${x[2]}</td></tr>`).join('')}</table>
+ <div class="bd btns"><button class="btn pri">Aplicar este orden</button><button class="btn">Mantener el mío</button><button class="btn">Abrir en el móvil</button></div></div></div>`}});
+
+/* ---------- 9. Prospección ---------- */
+M.push({id:'pros',k:'n',kl:'Nuevo',t:'9 · Prospección',crumb:'Comercial › Prospección (uso interno CGB)',
+notes:{ves:'Empresas candidatas con la señal detectada, la fuente y una puntuación desglosada.',calc:'Puntuación = encaje + señal + contacto + calidad del dato. Todo con fuente y fecha.',dec:'¿Solo fuentes gratuitas (BORME, Google) o contratar una base de datos de empresas?'},
+html:()=>{
+ const c=[[86,[34,28,14,10],'Frutas Hnos. Herrero SL','Distribución alimentaria · Salamanca · 25–49 empl.','Abre segundo almacén en Villares de la Reina','BORME 03/12/2026 · ampliación de capital y nuevo domicilio'],
+  [79,[30,24,15,10],'Ferretería Industrial Tormes','Suministro industrial · Salamanca · 10–24 empl.','Estrena tienda online (sin conexión con su gestión)','Web propia · revisada 10/12/2026'],
+  [71,[28,20,13,10],'Bodegas Valle del Águeda','Bodega · Ciudad Rodrigo · 10–24 empl.','Oferta de empleo: «administrativo con experiencia en ERP»','Portal de empleo · 28/11/2026'],
+  [58,[26,12,12,8],'Distribuciones Peñaranda SL','Distribución bebidas · Peñaranda · 5–9 empl.','Constituida en octubre de 2026','BORME 14/10/2026'],
+  [42,[18,10,8,6],'Hotel Puerta Zamora','Hostelería · Salamanca · 25–49 empl.','Cambio de propiedad','Prensa local · 02/09/2026 · señal antigua']];
+ const cols=['var(--s1)','var(--s2)','var(--warn)','var(--s3)'];
+ return `<div class="row" style="align-items:center"><h2>Prospección</h2><span style="flex:1"></span><span class="chipf">Zona: Salamanca + 60 km</span><span class="chipf">Sector: distribución, industria, hostelería</span><button class="btn pri">Buscar nuevas</button></div>
+ <div class="legend"><span><i style="background:var(--s1)"></i>Encaje con CGB (40)</span><span><i style="background:var(--s2)"></i>Señal (30)</span><span><i style="background:var(--warn)"></i>Contacto (15)</span><span><i style="background:var(--s3)"></i>Calidad del dato (15)</span></div>
+ <div class="card scrollx"><table><tr><th class="n">Puntos</th><th>Empresa</th><th>Señal detectada</th><th>Fuente</th><th></th></tr>
+ ${c.map(x=>`<tr><td class="n"><b style="font-family:var(--f-disp);font-size:15px">${x[0]}</b><div class="stack" style="margin-top:3px">${x[1].map((v,i)=>`<i style="width:${v}%;background:${cols[i]}"></i>`).join('')}</div></td><td><b>${x[2]}</b><div class="sm mut">${x[3]}</div></td><td>${x[4]}<div class="sm mut">Posible necesidad: ${x[0]>75?'ERP con almacén y tienda online':'gestión comercial'} (inferido)</div></td><td class="sm"><span class="lnk">${x[5]}</span></td><td><div class="btns"><button class="btn pri sm">Pasar a oportunidad</button><button class="btn sm">Descartar</button></div></td></tr>`).join('')}</table></div>
+ <div class="sm mut">Solo datos de empresa. Pasar a oportunidad no envía nada: crea un prospecto en el CRM para que el comercial lo contacte.</div>`}});
+
+/* ---------- 10. Campañas ---------- */
+M.push({id:'camp',k:'n',kl:'Nuevo',t:'10 · Campañas',crumb:'Comercial › Campañas › TPV para hostelería',
+notes:{ves:'Segmento, mensaje redactado por la IA para aprobar, y resultados medidos hasta la venta.',calc:'Resultados de EslaGest (reuniones, presupuestos, facturas). Aperturas y clics solo orientativos.',dec:'¿Envío desde el correo de EslaGest o desde el buzón de cada comercial?'},
+html:()=>`<div class="row" style="align-items:center"><h2>Campaña · TPV para hostelería</h2><span class="pill p-ok">Enviada 1 dic</span><span style="flex:1"></span><button class="btn">Duplicar</button></div>
+ <div class="row"><div class="col" style="flex:1 1 360px">
+  <div class="card"><div class="hd">Segmento</div><div class="bd sm">Clientes y prospectos de <b>hostelería</b> en Salamanca y Zamora, <b>sin TPV de EslaGest</b>, sin baja de comunicaciones · <b>148 empresas</b> (112 clientes, 36 prospectos con permiso)</div></div>
+  <div class="mail"><div class="mh"><span>Asunto</span><span>Cobra más rápido en barra con el TPV de EslaGest</span><span>Para</span><span>148 destinatarios · personalizado por empresa</span></div><div class="mb"><p>Hola, {nombre}: en {empresa} ya usáis EslaGest para los pedidos. Desde este mes el TPV va en el mismo programa: comandas desde el móvil, cobro con tarjeta y cierre de caja que cuadra solo con la contabilidad.</p><p>¿Te enseño cómo quedaría en tu local en 20 minutos?</p><p class="mut sm">Darse de baja de estas comunicaciones</p></div></div>
+  <div class="btns"><span class="pill p-ok">Aprobado por Marta Gil · 30 nov</span></div>
+ </div>
+ <div class="col" style="flex:1 1 360px">
+  <div class="card"><div class="hd">Resultados hasta hoy</div><div class="bd funnel">
+   ${[['Enviados',148],['Respuestas',19],['Reuniones',9],['Presupuestos',6],['Ventas',2]].map(([l,v])=>`<div><span>${l}</span><i style="width:${Math.max(4,v/148*100)}%"></i><b class="n">${v}</b></div>`).join('')}
+   <div class="sm mut" style="margin-top:4px">Ventas: 4.780 € · Presupuestos abiertos: 11.200 € · Aperturas 46 % (orientativo)</div></div></div>
+  <div class="card"><div class="hd">Siguiente paso sugerido</div><div class="bd col sm" style="gap:8px">
+   <div><span class="pill p-br">Pidió información</span> <b>Cafetería Los Arcos</b> · respuesta preparada, asignar a Laura <button class="btn sm">Revisar</button></div>
+   <div><span class="pill p-warn">Interés</span> <b>Bar Sol</b> abrió 4 veces la propuesta · proponer demostración <button class="btn sm">Proponer fecha</button></div>
+   <div><span class="pill p-mu">Sin respuesta</span> <b>121 empresas</b> · un recordatorio el 15 dic y cerrar <button class="btn sm">Programar</button></div>
+   <div><span class="pill p-bad">Baja</span> <b>3 empresas</b> excluidas de futuros envíos</div>
+  </div></div>
+ </div></div>`});
+
+/* ---------- 11. Organización ---------- */
+M.push({id:'agenda',k:'n',kl:'Nuevo',t:'11 · Correo y agenda',crumb:'Comercial › Mi semana',
+notes:{ves:'La semana del comercial con su calendario, huecos propuestos y borradores listos en su correo.',calc:'Google Calendar o Microsoft 365 por OAuth. Nada se envía ni se reserva sin aprobarlo.',dec:'¿Empezamos solo con calendario y borradores, sin leer el buzón?'},
+html:()=>{
+ const days=['Lun 14','Mar 15','Mié 16','Jue 17','Vie 18'],hrs=['9','10','11','12','13','16','17'];
+ const ev=[[0,0,1.5,'v','Visita · Panadería Sanz'],[0,3,1,'r','Reunión equipo'],[1,1,1,'p','Propuesta: Hostal Miramar'],[1,5,1.5,'v','Visita · Catering Ruiz'],[2,0,1,'v','Demo TPV · Bar Sol'],[2,2,1,'p','Propuesta: Los Arcos'],[3,1,2,'v','Ruta visitas zona norte (4)'],[4,0,1,'r','Llamada · Bebidas del Norte'],[4,5,1,'p','Propuesta: La Plaza']];
+ let g=`<div class="week"><div class="h"></div>${days.map(d=>`<div class="h">${d}</div>`).join('')}`;
+ hrs.forEach((h,r)=>{g+=`<div class="t">${h}:00</div>`;days.forEach((d,c)=>{const e=ev.filter(x=>x[0]==c&&x[1]==r).map(x=>`<div class="ev ${x[3]}" style="top:2px;height:${x[2]*44-4}px">${x[4]}</div>`).join('');g+=`<div class="c">${e}</div>`})});
+ g+='</div>';
+ return `<div class="row" style="align-items:center"><h2>Mi semana</h2><span class="mut sm">14–18 dic · calendario de Google conectado</span><span style="flex:1"></span><span class="legend"><span><i style="background:var(--brand-soft);border:1px solid var(--brand)"></i>Visita</span><span><i style="border:1.5px dashed var(--brand)"></i>Hueco propuesto</span></span></div>
+ <div class="row"><div class="card scrollx" style="flex:3 1 560px"><div class="bd">${g}</div></div>
+ <div class="col" style="flex:1 1 280px">
+  <div class="card"><div class="hd">Propuestas de la IA</div><div class="bd col sm" style="gap:8px">
+   <div><b>3 reuniones por cerrar</b> con clientes de tu lista de acciones. He buscado huecos libres en tu calendario cerca de sus rutas.<div class="btns" style="margin-top:4px"><button class="btn pri sm">Enviar 3 invitaciones</button><button class="btn sm">Revisar</button></div></div>
+   <div><b>2 borradores en tu Gmail</b>: seguimiento a La Plaza y respuesta a Los Arcos.<div class="btns" style="margin-top:4px"><button class="btn sm">Abrir en Gmail</button></div></div>
+  </div></div>
+  <div class="card"><div class="hd">Después de la demo con Bar Sol</div><div class="bd sm"><p style="margin:0 0 6px">Resumen: quieren 2 TPV y comandas por móvil; dudan por el precio de la impresora de cocina.</p>
+   <label style="display:flex;gap:6px"><input type="checkbox" checked> Enviar presupuesto TPV x2 antes del viernes</label>
+   <label style="display:flex;gap:6px"><input type="checkbox" checked> Consultar descuento en impresora con el proveedor</label>
+   <label style="display:flex;gap:6px"><input type="checkbox"> Llamar el lunes 21</label>
+   <div class="btns" style="margin-top:6px"><button class="btn pri sm">Registrar en el CRM</button></div></div></div>
+ </div></div>`}});
+
+/* ---------- render ---------- */
+const tabs=document.getElementById('tabs'),stage=document.getElementById('stage'),notes=document.getElementById('notes');
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.id='t-'+m.id;b.innerHTML=`<span class="k ${m.k}">${m.kl}</span><b>${m.t}</b>`;b.onclick=()=>show(i,true);tabs.append(b)});
+function show(i,push){
+  const m=M[i];
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  notes.innerHTML=`<div><h3>Qué ves</h3><p>${m.notes.ves}</p></div><div><h3>De dónde salen los datos</h3><p>${m.notes.calc}</p></div><div><h3>Decisión para ti</h3><p>${m.notes.dec}</p></div>`;
+  if(m.id==='bot'){stage.innerHTML=m.html();}
+  else{const s=document.getElementById('shell').content.cloneNode(true);s.querySelector('.crumb').textContent='· '+m.crumb;s.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===m.id));s.querySelector('.content').innerHTML=m.html();stage.replaceChildren(s);}
+  if(push)history.replaceState(null,'','#'+m.id);
+  tabs.children[i].scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function fromHash(){const h=location.hash.slice(1),ix=M.findIndex(m=>m.id===h);show(ix<0?0:ix,false);}
+addEventListener('hashchange',fromHash);fromHash();
+</script></body></html>
