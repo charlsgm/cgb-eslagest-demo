@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Artículos con varias unidades</title>
+<meta name="claude:search" content="Propuesta y maqueta interactiva para EslaGest: artículos con hasta tres unidades de medida, stock en cada unidad y cubicaje de madera con largo, ancho y grueso. Incluye la ficha del artículo, una línea de albarán de salida que pide las tres cantidades y la consulta de stock. Estilo de aplicación de gestión, verde azulado sobre blanco.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f1f5f9,#020617);--sf:light-dark(#fff,#0f172a);--sf2:light-dark(#f8fafc,#111c33);--ln:light-dark(#e2e8f0,#1e293b);
+ --ink:light-dark(#0f172a,#e2e8f0);--mu:light-dark(#64748b,#94a3b8);
+ --br:light-dark(#0f766e,#14b8a6);--brs:light-dark(#ccfbf1,#134e4a);--bri:light-dark(#115e59,#5eead4);--brf:light-dark(#fff,#042f2e);
+ --wd:light-dark(#b45309,#fbbf24);--wds:light-dark(#fef3c7,#422006);--ok:light-dark(#047857,#34d399);--oks:light-dark(#d1fae5,#052e1f);
+ --bad:light-dark(#b91c1c,#f87171);--bads:light-dark(#fee2e2,#450a0a);
+ --f:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--fd:'Space Grotesk','Inter',ui-sans-serif,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);overflow-x:clip;
+ padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 48px max(14px,env(safe-area-inset-left))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(28px,5vw,42px)/1.05 var(--fd);margin:6px 0 0;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.15 var(--fd);margin:0 0 10px}
+h3{font:600 16px/1.3 var(--f);margin:16px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.mu{color:var(--mu)}
+.intro{font-size:16px;max-width:70ch;margin:6px 0 0}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;position:sticky;top:0;z-index:5;background:var(--bg);padding-top:6px}
+nav button{flex:none;font:600 14px var(--f);border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--br);border-color:var(--br);color:var(--brf)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.app{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln);background:var(--sf2);flex-wrap:wrap}
+.bar b{font-family:var(--fd);font-size:17px}
+.crumb{color:var(--mu);font-size:13px}
+.body{padding:16px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+input,select{font:16px var(--f);color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:9px 10px;width:100%;min-height:42px}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+input[readonly]{background:var(--brs);border-color:transparent;color:var(--bri);font-weight:600}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--brs);color:var(--bri)}
+.pill.w{background:var(--wds);color:var(--wd)}.pill.g{background:var(--sf2);color:var(--mu);border:1px solid var(--ln)}
+.btn{font:600 14px var(--f);border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.p{background:var(--br);border-color:var(--br);color:var(--brf)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px var(--f);border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brs);border-color:var(--br);color:var(--bri)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mu);font-weight:600}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+.unit{border:1px solid var(--ln);border-radius:12px;padding:14px;background:var(--sf2);display:flex;flex-direction:column;gap:10px}
+.unit .hd{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.unit .hd b{font-family:var(--fd);font-size:16px}
+.formula{font:600 14px var(--f);color:var(--bri);background:var(--brs);border-radius:8px;padding:8px 10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin:0;min-height:32px}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--br)}
+.big{font:700 28px/1 var(--fd);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{border:1px solid var(--ln);border-radius:12px;padding:12px;background:var(--sf2)}
+.kpi small{display:block;color:var(--mu);font-size:12px;margin-bottom:6px}
+.note{border-left:3px solid var(--wd);background:var(--wds);padding:10px 12px;border-radius:6px;font-size:14px}
+.cub td{padding:6px}
+.cub input{min-height:38px;padding:6px 8px}
+.del{border:0;background:none;color:var(--mu);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.res{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.res div{flex:1 1 140px;border-radius:10px;padding:10px 12px;background:var(--brs);color:var(--bri)}
+.res small{display:block;font-size:12px;opacity:.8}
+.res b{font:700 20px var(--fd)}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{border:1px solid var(--ln);border-radius:12px;padding:14px;background:var(--sf)}
+.step b{font-family:var(--fd)}
+ul{margin:0 0 10px;padding-left:20px}li{margin-bottom:4px}
+code{font-size:13px;background:var(--sf2);border:1px solid var(--ln);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:center}
+.plank{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.plank svg{width:100%;height:auto;display:block}
+.stock3{display:flex;gap:6px;flex-wrap:wrap}
+.stock3 span{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--sf2);border:1px solid var(--ln);white-space:nowrap}
+.stock3 span.low{background:var(--bads);color:var(--bad);border-color:transparent}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mu);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){nav button,.seg button{transition:background .15s,color .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body><div class="wrap">
+
+<header class="hero">
+ <div>
+  <span class="pill">Propuesta · EslaGest · no implementado todavía</span>
+  <h1>Artículos con hasta tres unidades y stock en cada una</h1>
+  <p class="intro">Cada artículo puede llevar 1, 2 o 3 unidades. Cada unidad tiene su propio stock, y una puede calcularse multiplicando las otras (por ejemplo, el cubicaje de la madera: piezas × largo × ancho × grueso = m³). En el albarán de salida se piden las cantidades que tocan y el resto se calcula solo.</p>
+ </div>
+ <div class="plank" aria-label="Ejemplo de cubicaje de un tablón">
+  <svg viewBox="0 0 320 170" role="img" aria-label="Tablón con largo 2,50 m, ancho 0,15 m y grueso 0,05 m">
+   <polygon points="30,95 230,35 290,55 90,115" fill="#d6a45f"/>
+   <polygon points="90,115 290,55 290,75 90,135" fill="#b07a36"/>
+   <polygon points="30,95 90,115 90,135 30,115" fill="#8e5d22"/>
+   <g stroke="#7a4f1c" stroke-opacity=".35" fill="none"><path d="M60 92 C120 70 170 60 250 42"/><path d="M70 100 C140 78 200 66 268 50"/></g>
+   <g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="currentColor">
+    <text x="120" y="30" transform="rotate(-16 120 30)">largo 2,50 m</text>
+    <text x="312" y="100" text-anchor="end">grueso 0,05</text>
+    <text x="8" y="145">ancho 0,15</text>
+   </g>
+   <text x="160" y="164" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="15" font-weight="700" fill="currentColor">12 piezas × 2,50 × 0,15 × 0,05 = 0,225 m³</text>
+  </svg>
+ </div>
+</header>
+
+<nav role="tablist" aria-label="Secciones">
+ <button role="tab" id="t-ficha" data-v="ficha">1 · Ficha del artículo</button>
+ <button role="tab" id="t-albaran" data-v="albaran">2 · Albarán de salida</button>
+ <button role="tab" id="t-stock" data-v="stock">3 · Stock</button>
+ <button role="tab" id="t-propuesta" data-v="propuesta">Propuesta técnica</button>
+</nav>
+
+<!-- FICHA -->
+<section id="v-ficha" class="app">
+ <div class="bar"><b>Artículos</b><span class="crumb">› <span id="f-nombre"></span></span></div>
+ <div class="body">
+  <p class="mu" style="margin-bottom:8px">Elige un artículo de ejemplo. La pestaña nueva de la ficha es <b>Unidades</b>.</p>
+  <div class="seg" id="f-arts"></div>
+  <div class="row" style="margin-top:14px">
+   <div><label for="f-n-uds">Número de unidades</label><select id="f-n-uds"><option value="1">1 unidad</option><option value="2">2 unidades</option><option value="3">3 unidades</option></select></div>
+   <div><label for="f-pre">El precio va por</label><select id="f-pre"></select></div>
+   <div><label for="f-pri">Unidad principal (informes, mínimos)</label><select id="f-pri"></select></div>
+  </div>
+  <div class="grid2" id="f-units" style="margin-top:14px"></div>
+  <div id="f-med" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<!-- ALBARAN -->
+<section id="v-albaran" class="app" hidden>
+ <div class="bar"><b>Albarán de venta A-2026/0418</b><span class="crumb">Maderas del Bierzo, S.L. · Almacén central · 14/12/2026</span></div>
+ <div class="body">
+  <div class="grid2">
+   <div>
+    <h3 style="margin-top:0">Añadir línea</h3>
+    <div class="seg" id="a-arts"></div>
+    <div id="a-form" style="margin-top:12px"></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+     <button class="btn p" id="a-add">Añadir al albarán</button>
+     <span id="a-warn"></span>
+    </div>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Líneas del albarán</h3>
+    <div class="scroll"><table class="stack" id="a-lines"><thead><tr><th>Artículo</th><th>Cantidades</th><th class="n">Precio</th><th class="n">Importe</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="mu" style="margin-top:10px;font-size:13px">El importe se calcula sobre la unidad de precio de cada artículo. Las demás cantidades se imprimen en el albarán y descuentan su stock.</p>
+    <div class="kpis" style="margin-top:8px"><div class="kpi"><small>Base imponible</small><span class="big" id="a-base">0,00 €</span></div><div class="kpi"><small>Total con IVA 21 %</small><span class="big" id="a-tot">0,00 €</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- STOCK -->
+<section id="v-stock" class="app" hidden>
+ <div class="bar"><b>Stock por unidades</b><span class="crumb">Almacén central · incluye las líneas del albarán de la pestaña 2</span></div>
+ <div class="body">
+  <div class="scroll"><table class="stack" id="s-tab"><thead><tr><th>Artículo</th><th>Unidad</th><th class="n">Stock antes</th><th class="n">Sale en el albarán</th><th class="n">Stock después</th><th class="n">Mínimo</th></tr></thead><tbody></tbody></table></div>
+  <div class="note" style="margin-top:14px" id="s-note"></div>
+ </div>
+</section>
+
+<!-- PROPUESTA -->
+<section id="v-propuesta" class="card" hidden>
+ <h2>Qué propongo</h2>
+ <p>Cada artículo define de 1 a 3 unidades. Cada unidad es <b>tecleada</b> (el usuario la escribe) o <b>calculada</b> (producto de otras unidades, de medidas de la línea y de un factor fijo). Cada unidad puede llevar control de stock propio. Una de ellas es la unidad de precio y otra la principal, que se usa en informes, mínimos y en el TPV.</p>
+ <div class="steps">
+  <div class="step"><b>Tecleada</b><p class="mu">Se escribe en cada línea. Ej.: piezas de jamón y kilos reales (peso variable).</p></div>
+  <div class="step"><b>Producto de otras</b><p class="mu">U1 = U2 × U3, o U3 = U2 × U1, como dices. Ej.: cajas × unidades por caja.</p></div>
+  <div class="step"><b>Cubicaje con medidas</b><p class="mu">La línea pide largo, ancho y grueso, y el m³ sale solo. Se admite una lista de paquetes con medidas distintas.</p></div>
+  <div class="step"><b>Factor fijo</b><p class="mu">Conversión constante. Ej.: 1 caja de azulejo = 1,44 m², o medidas en cm a m (× 0,01).</p></div>
+ </div>
+
+ <h3>Cómo encaja en lo que ya tenemos</h3>
+ <ul>
+  <li><b>Artículo</b>: hoy tiene una sola <code>unidad</code>. Se añade <code>unidades[]</code> (hasta 3, con nombre, abreviatura, decimales, stock sí/no y fórmula), <code>unidadPrecio</code>, <code>unidadPrincipal</code> y <code>medidas[]</code> opcionales con valores por defecto. Los artículos actuales siguen igual: una unidad, sin cambios para el usuario.</li>
+  <li><b>Línea de documento</b>: <code>cantidad</code> sigue siendo la unidad principal para no romper nada; se añaden <code>cantidades[3]</code>, <code>medidas</code> y <code>desglose[]</code> (paquetes de cubicaje). El importe usa la cantidad de la unidad de precio.</li>
+  <li><b>Movimientos de stock</b>: cada movimiento guarda las 3 cantidades. Así el stock de cada unidad sale de sumar movimientos, igual que ahora, y funciona con lotes, almacenes, traspasos e inventarios.</li>
+  <li><b>Documentos</b>: presupuesto, pedido, albarán y factura, de venta y de compra, piden las cantidades en la misma línea. Al servir un pedido parcial o facturar albaranes se arrastran las tres.</li>
+  <li><b>Impresión y Facturae</b>: el PDF muestra las tres cantidades; la factura electrónica declara la unidad de precio.</li>
+  <li><b>TPV, importación, informes y API</b>: usan la unidad principal; el TPV abre el mismo panel de cantidades cuando el artículo tiene más de una.</li>
+ </ul>
+
+ <h3>Reglas</h3>
+ <ul>
+  <li>Una unidad calculada no se escribe a mano, pero se puede forzar con permiso (por ejemplo, para ajustar al m³ real de la báscula o del cubicador).</li>
+  <li>Si dos unidades tecleadas tienen relación habitual (kg por pieza), se avisa cuando una línea se sale mucho de la media, sin bloquear.</li>
+  <li>Stock mínimo y alertas por cada unidad con control de stock.</li>
+  <li>Decimales por unidad (piezas 0, m³ 3, kg 2) y redondeo al guardar.</li>
+ </ul>
+
+ <h3>Fases</h3>
+ <div class="steps">
+  <div class="step"><b>1. Base</b><p class="mu">Modelo de datos, ficha del artículo, líneas de venta y compra, stock por unidad e impresión.</p></div>
+  <div class="step"><b>2. Almacén</b><p class="mu">Lotes, traspasos, inventarios, recepción parcial, TPV y lista de paquetes de cubicaje.</p></div>
+  <div class="step"><b>3. Resto</b><p class="mu">Informes por unidad, importación de artículos con unidades, API y tiendas online.</p></div>
+ </div>
+
+ <h3>Lo que necesito que me confirmes</h3>
+ <ul>
+  <li>En madera, ¿las tres unidades con stock son <b>piezas, metros lineales y m³</b> (como en la maqueta), o prefieres <b>piezas y m³</b> con largo, ancho y grueso solo como medidas?</li>
+  <li>¿El precio de la madera va siempre por m³, o a veces por metro lineal o por pieza?</li>
+  <li>¿En el antiguo EslaGest las medidas se escribían en metros, centímetros o milímetros?</li>
+  <li>¿Hace falta controlar el stock por medida (por ejemplo, cuántas piezas de 2,50 m quedan) o basta con los totales?</li>
+ </ul>
+</section>
+
+<p class="mu" style="font-size:13px">Datos de ejemplo inventados. Maqueta, no es la aplicación real.</p>
+</div>
+
+<script>
+{
+const fmt=(n,d=2)=>Number(n||0).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=n=>fmt(n)+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+
+/* unidad: {n:nombre,a:abrev,d:decimales,s:stock,c:{tipo:'tecleada'|'calculada',de:[indices unidades],med:[ids medidas],f:factor}} */
+const arts=[
+ {id:'mad',nombre:'Tablón pino rojo 2ª',precio:310,pre:2,pri:2,
+  med:[{id:'l',n:'Largo',a:'m',def:2.5},{id:'an',n:'Ancho',a:'m',def:0.15},{id:'g',n:'Grueso',a:'m',def:0.05}],
+  u:[{n:'Piezas',a:'pz',d:0,s:true,c:{tipo:'tecleada'}},
+     {n:'Metros lineales',a:'ml',d:2,s:true,c:{tipo:'calculada',de:[0],med:['l'],f:1}},
+     {n:'Metros cúbicos',a:'m³',d:3,s:true,c:{tipo:'calculada',de:[1],med:['an','g'],f:1}}],
+  stock:[420,1050,7.875],min:[100,250,2]},
+ {id:'jam',nombre:'Jamón serrano reserva',precio:14.9,pre:1,pri:1,med:[],
+  u:[{n:'Piezas',a:'pz',d:0,s:true,c:{tipo:'tecleada'}},
+     {n:'Kilos',a:'kg',d:2,s:true,c:{tipo:'tecleada'}}],
+  ratio:{de:1,a:0,media:7.6},stock:[38,289.4],min:[10,70]},
+ {id:'azu',nombre:'Azulejo porcelánico 30×60',precio:18.5,pre:1,pri:0,med:[],
+  u:[{n:'Cajas',a:'cj',d:0,s:true,c:{tipo:'tecleada'}},
+     {n:'Metros cuadrados',a:'m²',d:2,s:true,c:{tipo:'calculada',de:[0],med:[],f:1.44}},
+     {n:'Piezas',a:'pz',d:0,s:false,c:{tipo:'calculada',de:[0],med:[],f:8}}],
+  stock:[260,374.4,2080],min:[40,57.6,0]},
+ {id:'tor',nombre:'Tornillo rosca madera 5×60',precio:0.06,pre:0,pri:0,med:[],
+  u:[{n:'Unidades',a:'ud',d:0,s:true,c:{tipo:'tecleada'}}],stock:[12000],min:[2000]}
+];
+let artF=arts[0],artA=arts[0];
+const lineas=[];
+
+/* ---------- vistas ---------- */
+const vistas=['ficha','albaran','stock','propuesta'];
+function ver(v){if(!vistas.includes(v))v='ficha';
+ for(const x of vistas){document.getElementById('v-'+x).hidden=x!==v;document.getElementById('t-'+x).setAttribute('aria-selected',x===v)}
+ if(v==='stock')pintaStock()}
+for(const b of document.querySelectorAll('nav button'))b.addEventListener('click',()=>{location.hash=b.dataset.v;ver(b.dataset.v)});
+window.addEventListener('hashchange',()=>ver(location.hash.slice(1)));
+
+/* ---------- fórmula ---------- */
+function textoFormula(a,i){const u=a.u[i];if(u.c.tipo==='tecleada')return 'Se teclea en cada línea';
+ const partes=[...u.c.de.map(j=>a.u[j].n.toLowerCase()),...(u.c.med||[]).map(m=>a.med.find(x=>x.id===m).n.toLowerCase())];
+ if(u.c.f&&u.c.f!==1)partes.push(fmt(u.c.f,u.c.f%1?2:0));
+ return u.n+' = '+partes.join(' × ')}
+
+/* ---------- FICHA ---------- */
+function segArts(el,sel,fn){el.innerHTML=arts.map(a=>`<button type="button" data-id="${a.id}" aria-pressed="${a===sel}">${esc(a.nombre)}</button>`).join('');
+ for(const b of el.querySelectorAll('button'))b.addEventListener('click',()=>fn(arts.find(a=>a.id===b.dataset.id)))}
+function pintaFicha(){
+ const a=artF;segArts(document.getElementById('f-arts'),a,x=>{artF=x;pintaFicha()});
+ document.getElementById('f-nombre').textContent=a.nombre;
+ document.getElementById('f-n-uds').value=a.u.length;
+ const opts=a.u.map((u,i)=>`<option value="${i}">${esc(u.n)} (${esc(u.a)})</option>`).join('');
+ const p=document.getElementById('f-pre'),q=document.getElementById('f-pri');p.innerHTML=opts;q.innerHTML=opts;p.value=a.pre;q.value=a.pri;
+ document.getElementById('f-units').innerHTML=a.u.map((u,i)=>{
+  const otras=a.u.map((o,j)=>j===i?'':`<label class="chk"><input type="checkbox" data-u="${i}" data-de="${j}" ${u.c.de?.includes(j)?'checked':''}> ${esc(o.n)}</label>`).join('');
+  const meds=a.med.map(m=>`<label class="chk"><input type="checkbox" data-u="${i}" data-med="${m.id}" ${u.c.med?.includes(m.id)?'checked':''}> ${esc(m.n)} (medida)</label>`).join('');
+  return `<div class="unit">
+   <div class="hd"><b>Unidad ${i+1}</b><span>${i===a.pre?'<span class="pill">Precio</span> ':''}${i===a.pri?'<span class="pill g">Principal</span>':''}</span></div>
+   <div class="row"><div><label>Nombre</label><input value="${esc(u.n)}" data-u="${i}" data-k="n"></div><div><label>Abrev.</label><input value="${esc(u.a)}" data-u="${i}" data-k="a"></div><div><label>Decimales</label><input class="num" inputmode="numeric" value="${u.d}" data-u="${i}" data-k="d"></div></div>
+   <label class="chk"><input type="checkbox" data-u="${i}" data-k="s" ${u.s?'checked':''}> Controla stock en esta unidad</label>
+   <div class="seg"><button type="button" data-u="${i}" data-tipo="tecleada" aria-pressed="${u.c.tipo==='tecleada'}">Se teclea</button><button type="button" data-u="${i}" data-tipo="calculada" aria-pressed="${u.c.tipo==='calculada'}">Se calcula</button></div>
+   ${u.c.tipo==='calculada'?`<div><label>Multiplicar</label>${otras}${meds}</div><div style="max-width:160px"><label>× factor fijo</label><input class="num" inputmode="decimal" value="${fmt(u.c.f??1,u.c.f%1?2:0)}" data-u="${i}" data-k="f"></div>`:''}
+   <div class="formula">${esc(textoFormula(a,i))}</div>
+  </div>`}).join('');
+ document.getElementById('f-med').innerHTML=a.med.length?`<div class="unit"><div class="hd"><b>Medidas que pide la línea</b><span class="pill w">Cubicaje</span></div>
+  <p class="mu" style="margin:0">No llevan stock propio; sirven para calcular las unidades. Se proponen con estos valores y se pueden cambiar en cada línea o paquete.</p>
+  <div class="row">${a.med.map(m=>`<div><label>${esc(m.n)} (${esc(m.a)})</label><input class="num" inputmode="decimal" value="${fmt(m.def,2)}" data-med-def="${m.id}"></div>`).join('')}</div></div>`
+  :`<p class="mu" style="font-size:13px">Este artículo no usa medidas. Se pueden añadir hasta 3 (largo, ancho, alto…) para cubicar.</p>`;
+ const root=document.getElementById('v-ficha');
+ for(const el of root.querySelectorAll('[data-k]'))el.addEventListener('change',()=>{const u=a.u[+el.dataset.u],k=el.dataset.k;
+  if(k==='s')u.s=el.checked;else if(k==='d')u.d=Math.max(0,Math.min(4,parseInt(el.value)||0));else if(k==='f')u.c.f=num(el.value)||1;else u[k]=el.value||u[k];pintaFicha()});
+ for(const el of root.querySelectorAll('[data-tipo]'))el.addEventListener('click',()=>{const i=+el.dataset.u,u=a.u[i];
+  if(el.dataset.tipo==='calculada'&&u.c.tipo!=='calculada'){const otra=a.u.findIndex((o,j)=>j!==i&&o.c.tipo==='tecleada');if(otra<0)return;u.c={tipo:'calculada',de:[otra],med:[],f:1}}
+  else if(el.dataset.tipo==='tecleada')u.c={tipo:'tecleada'};pintaFicha()});
+ for(const el of root.querySelectorAll('[data-de]'))el.addEventListener('change',()=>{const u=a.u[+el.dataset.u],j=+el.dataset.de;
+  u.c.de=el.checked?[...u.c.de,j]:u.c.de.filter(x=>x!==j);if(el.checked&&a.u[j].c.tipo==='calculada'&&a.u[j].c.de.includes(+el.dataset.u)){u.c.de=u.c.de.filter(x=>x!==j)}pintaFicha()});
+ for(const el of root.querySelectorAll('[data-med]'))el.addEventListener('change',()=>{const u=a.u[+el.dataset.u],m=el.dataset.med;u.c.med=el.checked?[...(u.c.med||[]),m]:(u.c.med||[]).filter(x=>x!==m);pintaFicha()});
+ for(const el of root.querySelectorAll('[data-med-def]'))el.addEventListener('change',()=>{a.med.find(m=>m.id===el.dataset.medDef).def=num(el.value);pintaFicha()});
+}
+document.getElementById('f-n-uds').addEventListener('change',e=>{const a=artF,n=+e.target.value;
+ while(a.u.length<n){a.u.push({n:'Unidad '+(a.u.length+1),a:'u'+(a.u.length+1),d:2,s:true,c:{tipo:'tecleada'}});a.stock.push(0);a.min.push(0)}
+ if(a.u.length>n){a.u.length=n;a.stock.length=n;a.min.length=n;for(const u of a.u)if(u.c.de)u.c.de=u.c.de.filter(j=>j<n);a.pre=Math.min(a.pre,n-1);a.pri=Math.min(a.pri,n-1)}
+ pintaFicha()});
+document.getElementById('f-pre').addEventListener('change',e=>{artF.pre=+e.target.value;pintaFicha()});
+document.getElementById('f-pri').addEventListener('change',e=>{artF.pri=+e.target.value;pintaFicha()});
+
+/* ---------- cálculo ---------- */
+function calcula(a,tecleo,medidas){
+ const v=a.u.map((u,i)=>u.c.tipo==='tecleada'?num(tecleo[i]):null);
+ for(let pasada=0;pasada<3;pasada++)a.u.forEach((u,i)=>{if(u.c.tipo!=='calculada')return;
+  if(u.c.de.some(j=>v[j]==null))return;
+  let r=u.c.f||1;for(const j of u.c.de)r*=v[j];for(const m of u.c.med||[])r*=num(medidas[m]);v[i]=r});
+ return v.map((x,i)=>x==null?0:Math.round(x*10**a.u[i].d)/10**a.u[i].d)}
+
+/* ---------- ALBARÁN ---------- */
+let borr={};
+function nuevoBorr(a){const med={};for(const m of a.med)med[m.id]=m.def;
+ return {teclea:a.u.map(u=>u.c.tipo==='tecleada'?(u.n==='Kilos'?'':''):''),paquetes:a.med.length?[{pz:'',med:{...med}}]:null,precio:a.precio}}
+function totalesBorr(a){
+ if(borr.paquetes){const tot=a.u.map(()=>0);
+  for(const p of borr.paquetes){const t=a.u.map((u,i)=>i===0?p.pz:'');const v=calcula(a,t,p.med);v.forEach((x,i)=>tot[i]+=x)}
+  return tot.map((x,i)=>Math.round(x*10**a.u[i].d)/10**a.u[i].d)}
+ return calcula(a,borr.teclea,{})}
+function pintaForm(){
+ const a=artA;segArts(document.getElementById('a-arts'),a,x=>{artA=x;borr=nuevoBorr(x);pintaForm()});
+ const f=document.getElementById('a-form');let h='';
+ if(borr.paquetes){
+  h+=`<label>Paquetes (cada fila: piezas con las mismas medidas)</label><div class="scroll"><table class="cub"><thead><tr><th class="n">Piezas</th>${a.med.map(m=>`<th class="n">${esc(m.n)} (${esc(m.a)})</th>`).join('')}<th class="n">m³</th><th></th></tr></thead><tbody>`+
+   borr.paquetes.map((p,k)=>{const v=calcula(a,[p.pz],p.med);return `<tr><td><input class="num" inputmode="numeric" data-p="${k}" data-pz value="${esc(p.pz)}" placeholder="0" aria-label="Piezas"></td>${a.med.map(m=>`<td><input class="num" inputmode="decimal" data-p="${k}" data-m="${m.id}" value="${esc(String(p.med[m.id]).replace('.',','))}" aria-label="${esc(m.n)}"></td>`).join('')}<td class="n" data-vol="${k}">${fmt(v[a.u.length-1],3)}</td><td>${borr.paquetes.length>1?`<button class="del" data-delp="${k}" aria-label="Quitar paquete">×</button>`:''}</td></tr>`}).join('')+
+   `</tbody></table></div><button class="btn" id="a-addp" type="button" style="margin-top:8px">+ Otro paquete con otras medidas</button>`;
+ }else{
+  h+=`<div class="row">`+a.u.map((u,i)=>`<div><label for="a-u${i}">${esc(u.n)} (${esc(u.a)})${u.c.tipo==='calculada'?' · calculada':''}</label><input id="a-u${i}" class="num" inputmode="decimal" data-i="${i}" ${u.c.tipo==='calculada'?'readonly tabindex="-1"':''} placeholder="0"></div>`).join('')+`</div>`;
+ }
+ h+=`<div class="res" id="a-res"></div><div class="row" style="margin-top:10px;max-width:420px"><div><label for="a-precio">Precio por ${esc(a.u[a.pre].a)}</label><input id="a-precio" class="num" inputmode="decimal" value="${fmt(borr.precio, a.precio<1?3:2)}"></div><div><label>Importe</label><input id="a-imp" class="num" readonly tabindex="-1"></div></div>`;
+ f.innerHTML=h;
+ for(const el of f.querySelectorAll('[data-i]'))if(!el.readOnly){el.value=borr.teclea[+el.dataset.i]||'';el.addEventListener('input',()=>{borr.teclea[+el.dataset.i]=el.value;actualiza()})}
+ for(const el of f.querySelectorAll('[data-p]'))el.addEventListener('input',()=>{const p=borr.paquetes[+el.dataset.p];if(el.dataset.m)p.med[el.dataset.m]=el.value;else p.pz=el.value;actualiza()});
+ for(const el of f.querySelectorAll('[data-delp]'))el.addEventListener('click',()=>{borr.paquetes.splice(+el.dataset.delp,1);pintaForm()});
+ const ap=document.getElementById('a-addp');if(ap)ap.addEventListener('click',()=>{const med={};for(const m of a.med)med[m.id]=m.def;borr.paquetes.push({pz:'',med});pintaForm()});
+ document.getElementById('a-precio').addEventListener('input',e=>{borr.precio=num(e.target.value);actualiza()});
+ actualiza();
+}
+function actualiza(){
+ const a=artA,v=totalesBorr(a);
+ if(!borr.paquetes)a.u.forEach((u,i)=>{if(u.c.tipo==='calculada'){const el=document.getElementById('a-u'+i);if(el)el.value=fmt(v[i],u.d)}});
+ else borr.paquetes.forEach((p,k)=>{const c=document.querySelector(`[data-vol="${k}"]`);if(c)c.textContent=fmt(calcula(a,[p.pz],p.med)[a.u.length-1],3)});
+ document.getElementById('a-res').innerHTML=a.u.map((u,i)=>`<div><small>${esc(u.n)}${i===a.pre?' · precio':''}</small><b>${fmt(v[i],u.d)} ${esc(u.a)}</b></div>`).join('');
+ document.getElementById('a-imp').value=eur(v[a.pre]*borr.precio);
+ const w=document.getElementById('a-warn');w.innerHTML='';
+ if(a.ratio&&v[a.ratio.de]&&v[a.ratio.a]){const r=v[a.ratio.de]/v[a.ratio.a];if(Math.abs(r-a.ratio.media)/a.ratio.media>.25)w.innerHTML=`<span class="pill w">Aviso: ${fmt(r)} kg por pieza; lo habitual son ${fmt(a.ratio.media)}</span>`}
+ const falta=a.u.findIndex((u,i)=>u.s&&v[i]>a.stock[i]-salido(a,i));if(falta>=0)w.innerHTML+=` <span class="pill w">No hay stock suficiente en ${esc(a.u[falta].n.toLowerCase())}</span>`;
+}
+function salido(a,i){return lineas.filter(l=>l.art===a).reduce((s,l)=>s+l.v[i],0)}
+document.getElementById('a-add').addEventListener('click',()=>{const a=artA,v=totalesBorr(a);if(!v.some(x=>x>0))return;
+ lineas.push({art:a,v,precio:borr.precio,paq:borr.paquetes?borr.paquetes.filter(p=>num(p.pz)>0).map(p=>({...p,med:{...p.med}})):null});borr=nuevoBorr(a);pintaForm();pintaLineas()});
+function pintaLineas(){
+ const tb=document.querySelector('#a-lines tbody');let base=0;
+ tb.innerHTML=lineas.length?lineas.map((l,k)=>{const a=l.art,imp=l.v[a.pre]*l.precio;base+=imp;
+  const paq=l.paq&&l.paq.length?`<div class="mu" style="font-size:12px;margin-top:4px">${l.paq.map(p=>`${esc(p.pz)} pz de ${a.med.map(m=>fmt(num(p.med[m.id]),2)).join(' × ')}`).join(' · ')}</div>`:'';
+  return `<tr><td><b>${esc(a.nombre)}</b>${paq}</td><td><div class="stock3">${a.u.map((u,i)=>`<span>${fmt(l.v[i],u.d)} ${esc(u.a)}</span>`).join('')}</div></td><td class="n">${fmt(l.precio,l.precio<1?3:2)} €/${esc(a.u[a.pre].a)}</td><td class="n"><b>${eur(imp)}</b></td><td><button class="del" data-dl="${k}" aria-label="Quitar línea">×</button></td></tr>`}).join('')
+  :`<tr><td colspan="5" class="mu">Aún no hay líneas. Añade una desde la izquierda.</td></tr>`;
+ for(const b of tb.querySelectorAll('[data-dl]'))b.addEventListener('click',()=>{lineas.splice(+b.dataset.dl,1);pintaLineas();actualiza()});
+ document.getElementById('a-base').textContent=eur(base);document.getElementById('a-tot').textContent=eur(base*1.21);
+}
+
+/* ---------- STOCK ---------- */
+function pintaStock(){
+ const tb=document.querySelector('#s-tab tbody');
+ tb.innerHTML=arts.map(a=>a.u.map((u,i)=>{const s=salido(a,i),d=a.stock[i]-s,low=u.s&&d<a.min[i];
+  return `<tr><td>${i===0?`<b>${esc(a.nombre)}</b>`:''}</td><td>${esc(u.n)} (${esc(u.a)})${u.s?'':' <span class="pill g">sin stock</span>'}</td><td class="n">${u.s?fmt(a.stock[i],u.d):'—'}</td><td class="n">${s?'−'+fmt(s,u.d):''}</td><td class="n">${u.s?`<span class="${low?'pill w':''}">${fmt(d,u.d)}</span>`:'—'}</td><td class="n">${u.s?fmt(a.min[i],u.d):''}</td></tr>`}).join('')).join('');
+ document.getElementById('s-note').innerHTML=lineas.length?'Cada línea del albarán descuenta stock en todas las unidades que lo controlan. Las que quedan por debajo del mínimo se marcan en ámbar.':'Añade alguna línea en la pestaña <b>Albarán de salida</b> y vuelve aquí para ver cómo baja el stock de cada unidad.';
+}
+
+/* demo: una línea de madera ya puesta */
+artA=arts[0];borr=nuevoBorr(artA);borr.paquetes=[{pz:'12',med:{l:2.5,an:0.15,g:0.05}},{pz:'8',med:{l:3,an:0.2,g:0.05}}];
+lineas.push({art:artA,v:totalesBorr(artA),precio:310,paq:borr.paquetes.map(p=>({...p,med:{...p.med}}))});
+borr=nuevoBorr(artA);
+pintaFicha();pintaForm();pintaLineas();ver(location.hash.slice(1));
+}
+</script>
+</body></html>
